@@ -2,9 +2,7 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Hero from '../../../components/Hero.astro';
 import ServiceCard from '../../../components/ServiceCard.astro';
-import {categories,root} from '../../../data/categories';
+import {categories,root,photo,servicePhoto} from '../../../data/categories';
 const base=root+'uydu/veri-hizmetleri/';
-const photo=(id:string)=>['uydu-internet','kurumsal','yonetilen','danismanlik'].includes(id)?root+'images/'+id+'.webp':undefined;
-const servicePhoto=(s:string,id:string)=>/Maden|Petrol|Enerji/.test(s)?root+'images/madencilik.webp':/Gateway|Hub/.test(s)?root+'images/gateway.webp':/VSAT|Özel Uydu Ağ/.test(s)?root+'images/kurumsal-anten.webp':photo(id);
 ---
 <BaseLayout><Hero image={root+'images/hero.webp'} title="Her yerde bağlantı." description="Uydu altyapısı üzerinden internet, kurumsal ağlar ve sektörel haberleşme çözümleri." cta="Hizmetlerimiz" href="#hizmetler"/><section class="wrap" id="hizmetler"><span class="eyebrow">Veri Hizmetleri</span><h2>İhtiyacınıza uygun çözümü keşfedin</h2><div class="cards">{categories.map(c=><ServiceCard image={photo(c.id)} title={c.title} description={c.description} href={base+c.id+'/'}/>)}</div></section></BaseLayout>

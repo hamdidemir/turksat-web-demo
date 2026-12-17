@@ -1,0 +1,4 @@
+---
+const {title,description,href,symbol='↗'}=Astro.props;
+---
+<a class="card" href={href}><div class="visual" aria-hidden="true">{symbol}</div><div class="cardbody"><h3>{title}</h3>{description&&<p>{description}</p>}<span>Keşfedin →</span></div></a>

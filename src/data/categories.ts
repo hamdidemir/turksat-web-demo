@@ -10,3 +10,6 @@ export const categories = [
 ].map(([id,title,description,services])=>({id:id as string,title:title as string,description:description as string,services:services as string[]}));
 export const root=import.meta.env.BASE_URL.replace(/\/$/,'')+'/';
 export const slug=(s:string)=>s.toLocaleLowerCase('tr').replace(/ı/g,'i').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+
+export const photo=(id:string)=>categories.some(c=>c.id===id)?root+'images/'+id+'.webp':undefined;
+export const servicePhoto=(s:string,id:string)=>/Maden|Petrol|Enerji/.test(s)?root+'images/madencilik.webp':/Gateway|Hub/.test(s)?root+'images/gateway.webp':/VSAT|Özel Uydu Ağ/.test(s)?root+'images/kurumsal-anten.webp':photo(id);

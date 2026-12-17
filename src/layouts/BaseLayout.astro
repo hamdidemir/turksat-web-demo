@@ -1,0 +1,7 @@
+---
+import {categories,root,slug} from '../data/categories';
+import '../styles/global.css';
+const {title='Veri Hizmetleri'}=Astro.props;
+const base=root+'uydu/veri-hizmetleri/';
+---
+<html lang="tr"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>{title} | Türksat Demo</title></head><body><header><div class="top"><span>Tasarım prototipi • Resmî site değildir</span><span>TR</span></div><nav><a class="brand" href={root}>TÜRKSAT<span>®</span></a><span class="inactive">Kurumsal</span><details class="menu"><summary>Uydu / Veri Hizmetleri</summary><div class="mega"><a href={base}>Tüm veri hizmetleri →</a>{categories.map(c=><section><a class="category" href={base+c.id+'/'}>{c.title}</a>{c.services.map(s=><a href={base+c.id+'/'+slug(s)+'/'}>{s}</a>)}</section>)}</div></details><span class="inactive">Kablo</span><span class="inactive">Bilişim</span></nav></header><main><slot/></main><footer><a class="brand" href={root}>TÜRKSAT</a><p>Uydu • Veri Hizmetleri</p><div class="footerlinks">{categories.map(c=><a href={base+c.id+'/'}>{c.title}</a>)}</div><small>Bağımsız tasarım demosu — içerikler değerlendirme amaçlıdır.</small></footer></body></html>

@@ -19,6 +19,16 @@ jobs:
         with:
           node-version: '22'
       - run: npm install
+      - name: Generate PDF cover previews
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y poppler-utils
+          mkdir -p public/datasheet/previews
+          for pdf in public/datasheet/*.pdf; do
+            [ -f "$pdf" ] || continue
+            name="$(basename "$pdf" .pdf)"
+            pdftoppm -f 1 -l 1 -scale-to 720 -singlefile -jpeg -jpegopt quality=85 "$pdf" "public/datasheet/previews/$name" || echo "Preview unavailable: $name"
+          done
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:

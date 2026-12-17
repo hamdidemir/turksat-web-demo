@@ -4,7 +4,8 @@ import Hero from '../../../../components/Hero.astro';
 import ServiceCard from '../../../../components/ServiceCard.astro';
 import {categories,root,slug,photo,servicePhoto} from '../../../../data/categories';
 export function getStaticPaths(){return categories.map(c=>({params:{category:c.id},props:{c}}))}
+import {serviceContent} from '../../../../data/serviceContent';
 const {c}=Astro.props;
 const base=root+'uydu/veri-hizmetleri/';
 ---
-<BaseLayout title={c.title}><Hero image={photo(c.id)} title={c.title} description={c.description}/><section class="wrap"><div class="crumb"><a href={base}>Veri Hizmetleri</a> / {c.title}</div><h2>Hizmetler ve çözümler</h2><div class="cards">{c.services.map(s=><ServiceCard image={servicePhoto(s,c.id)} title={s} href={base+c.id+'/'+slug(s)+'/'}/>)}</div></section><section class="wrap"><details class="materials"><summary>Teknik Materyaller</summary><p>Onaylanan teknik materyaller bu alanda sunulacaktır.</p></details></section></BaseLayout>
+<BaseLayout title={c.title}><Hero image={photo(c.id)} title={c.title} description={c.description}/><section class="wrap"><div class="crumb"><a href={base}>Veri Hizmetleri</a> / {c.title}</div><h2>Hizmetler ve çözümler</h2><div class="cards">{c.services.map(s=><ServiceCard image={servicePhoto(s,c.id)} title={s} description={serviceContent[s]?.headline} href={base+c.id+'/'+slug(s)+'/'}/>)}</div></section><section class="wrap"><details class="materials"><summary>Teknik Materyaller</summary><p>Onaylanan teknik materyaller bu alanda sunulacaktır.</p></details></section></BaseLayout>

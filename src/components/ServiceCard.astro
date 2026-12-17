@@ -1,4 +1,4 @@
 ---
-const {title,description,href,symbol='↗'}=Astro.props;
+const {title,description,href,symbol='↗',image}=Astro.props;
 ---
-<a class="card" href={href}><div class="visual" aria-hidden="true">{symbol}</div><div class="cardbody"><h3>{title}</h3>{description&&<p>{description}</p>}<span>Keşfedin →</span></div></a>
+<a class="card" href={href}><div class="visual" aria-hidden="true">{image?<img src={image} alt="" loading="lazy" decoding="async"/>:symbol}</div><div class="cardbody"><h3>{title}</h3>{description&&<p>{description}</p>}<span>Keşfedin →</span></div></a>

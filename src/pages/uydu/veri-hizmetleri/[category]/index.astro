@@ -2,11 +2,9 @@
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import Hero from '../../../../components/Hero.astro';
 import ServiceCard from '../../../../components/ServiceCard.astro';
-import {categories,root,slug} from '../../../../data/categories';
+import {categories,root,slug,photo,servicePhoto} from '../../../../data/categories';
 export function getStaticPaths(){return categories.map(c=>({params:{category:c.id},props:{c}}))}
 const {c}=Astro.props;
 const base=root+'uydu/veri-hizmetleri/';
-const photo=(id:string)=>['uydu-internet','kurumsal','yonetilen','danismanlik'].includes(id)?root+'images/'+id+'.webp':undefined;
-const servicePhoto=(s:string,id:string)=>/Maden|Petrol|Enerji/.test(s)?root+'images/madencilik.webp':/Gateway|Hub/.test(s)?root+'images/gateway.webp':/VSAT|Özel Uydu Ağ/.test(s)?root+'images/kurumsal-anten.webp':photo(id);
 ---
 <BaseLayout title={c.title}><Hero image={photo(c.id)} title={c.title} description={c.description}/><section class="wrap"><div class="crumb"><a href={base}>Veri Hizmetleri</a> / {c.title}</div><h2>Hizmetler ve çözümler</h2><div class="cards">{c.services.map(s=><ServiceCard image={servicePhoto(s,c.id)} title={s} href={base+c.id+'/'+slug(s)+'/'}/>)}</div></section><section class="wrap"><details class="materials"><summary>Teknik Materyaller</summary><p>Onaylanan teknik materyaller bu alanda sunulacaktır.</p></details></section></BaseLayout>

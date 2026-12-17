@@ -1,4 +1,4 @@
 ---
-const {title,description,label='UYDU / VERİ HİZMETLERİ',cta,href}=Astro.props;
+const {title,description,label='UYDU / VERİ HİZMETLERİ',cta,href,image}=Astro.props;
 ---
-<section class="hero"><div><span class="eyebrow">{label}</span><h1>{title}</h1><p>{description}</p>{cta&&<a class="button" href={href}>{cta} →</a>}</div></section>
+<section class:list={['hero',{'has-image':!!image}]} style={image?{'--hero-image':`url("${image}")`}:undefined}><div><span class="eyebrow">{label}</span><h1>{title}</h1><p>{description}</p>{cta&&<a class="button" href={href}>{cta} →</a>}</div></section>

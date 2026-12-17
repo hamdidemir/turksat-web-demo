@@ -1,0 +1,8 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Hero from '../../../components/Hero.astro';
+import ServiceCard from '../../../components/ServiceCard.astro';
+import {categories,root} from '../../../data/categories';
+const base=root+'uydu/veri-hizmetleri/';
+---
+<BaseLayout><Hero title="Her yerde bağlantı." description="Uydu altyapısı üzerinden internet, kurumsal ağlar ve sektörel haberleşme çözümleri." cta="Hizmetlerimiz" href="#hizmetler"/><section class="wrap" id="hizmetler"><span class="eyebrow">Veri Hizmetleri</span><h2>İhtiyacınıza uygun çözümü keşfedin</h2><div class="cards">{categories.map(c=><ServiceCard title={c.title} description={c.description} href={base+c.id+'/'}/>)}</div></section></BaseLayout>
